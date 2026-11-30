@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vende tu casa con plan · Andrea Dávila</title>
+<meta name="description" content="Asesora inmobiliaria online. Vende tu vivienda con un plan: valor real de cierre, compradores filtrados y respaldo hasta notaría.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercana, directa, Honestidad Radical; una asesora, no un portal.
+   IDEA: la ficha de un plan de venta que el propietario rellena con una mano.
+   PICTURE: el formulario de un toque, grande en el primer pantallazo, y el vídeo de Andrea.
+   COLOUR and TYPE: marca del diagnóstico: coral #f48885, tinta #262340, papel #fffaf8. Mulish.
+   LAYOUT: héroe a dos columnas (mensaje + formulario), bandas a todo el ancho, una sola columna en móvil. */
+:root{color-scheme:light dark;
+--paper:light-dark(#fffaf8,#18161f);--surface:light-dark(#ffffff,#221f2b);--ink:light-dark(#262340,#f6f1f3);
+--muted:light-dark(#6b6780,#ada7bb);--coral:#f48885;--coral-strong:light-dark(#b9434b,#f7a3a0);
+--blush:light-dark(#fde9e7,#352430);--line:light-dark(#f1dcd9,#3a3343);--btn:light-dark(#262340,#f48885);--on-btn:light-dark(#fff,#1d1a2b);--deep:#262340}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Mulish,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px);font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:900;letter-spacing:-.015em}
+h3{font-size:19px;font-weight:800}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--btn);color:var(--on-btn);font:800 16px Mulish,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.coral{background:var(--coral);color:#262340}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+/* cabecera */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,18px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.brand b{display:block;font-weight:900;line-height:1.1}.brand small{color:var(--muted);font-size:13px}
+header .btn{min-height:44px;padding:0 18px;font-size:15px}
+/* héroe */
+.hero{background:var(--blush);padding-top:clamp(32px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.tag{display:inline-block;background:var(--surface);color:var(--coral-strong);font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--coral-strong)}
+.hero .lead{font-size:19px;color:var(--muted);margin:20px 0 26px;max-width:34em}
+.points{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px}
+.points li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.points li::before{content:"";flex:none;width:24px;height:24px;margin-top:2px;border-radius:50%;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23262340' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/15px no-repeat}
+.cover{position:relative;display:block;width:100%;max-width:560px;padding:0;border:0;border-radius:24px;overflow:hidden;cursor:pointer;background:var(--deep)}
+.cover img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .4s}
+.cover:hover img{transform:scale(1.03)}
+.cover .cap{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);color:#262340;font:800 15px Mulish,sans-serif;padding:6px 16px 6px 6px;border-radius:999px}
+.cover .play{width:38px;height:38px;border-radius:50%;background:var(--coral);display:grid;place-items:center}
+/* formulario */
+.card{background:var(--surface);border-radius:28px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 60px -30px rgba(38,35,64,.35);border:1px solid var(--line)}
+.fhead{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.back{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}
+.back[hidden],.fhead[hidden],.unmute[hidden]{display:none}
+.bar{flex:1;height:8px;border-radius:9px;background:var(--blush);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--coral);border-radius:9px;transition:width .35s}
+.count{font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap}
+.q{font-size:clamp(22px,2.4vw,27px);font-weight:900;line-height:1.15;margin-bottom:6px}
+.qsub{color:var(--muted);font-size:15px;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 16px/1.3 Mulish,sans-serif;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover{border-color:var(--coral)}
+.opt:active{transform:scale(.99)}
+.opt.sel{border-color:var(--coral);background:var(--blush)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:9px;background:var(--blush);color:var(--coral-strong);display:grid;place-items:center;font-size:13px;font-weight:900}
+.step{animation:in .3s ease both}
+@keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+label.f{display:block;font-weight:800;font-size:15px;margin-bottom:14px}
+label.f input{display:block;width:100%;margin-top:6px;min-height:54px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 16px Mulish,sans-serif}
+label.f input:focus{outline:none;border-color:var(--coral)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:4px 0 18px}
+.consent input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#f48885}
+.err{color:var(--coral-strong);font-size:14px;font-weight:700;min-height:20px;margin:-6px 0 10px}
+.card .btn{width:100%}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+.done{text-align:center}
+.done .ok{width:68px;height:68px;border-radius:50%;background:var(--coral);display:grid;place-items:center;margin:0 auto 16px}
+.done .row{display:grid;gap:10px;margin-top:22px}
+/* secciones */
+.sec-head{max-width:720px;margin-bottom:clamp(28px,4vw,44px)}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pain{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px}
+.pain .n{font-size:40px;font-weight:900;color:var(--coral);line-height:1;margin-bottom:12px}
+.pain p{color:var(--muted);margin-top:8px}
+.dark{background:var(--deep);color:#f6f1f3}
+.dark .sec-head p{color:#c9c4d6}
+.compases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:c}
+.compas{border-top:3px solid var(--coral);padding-top:18px}
+.compas small{display:block;color:var(--coral);font-weight:800;font-size:14px;margin-bottom:6px}
+.compas p{color:#c9c4d6;margin-top:8px;font-size:16px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:16px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{font-weight:900;font-size:16px}
+thead th:last-child{background:var(--coral);color:#262340}
+tbody th{font-weight:800}
+tbody td:first-of-type{color:var(--muted)}
+tbody td:last-child{font-weight:700;background:color-mix(in srgb,var(--blush) 55%,transparent)}
+tr:last-child>*{border-bottom:0}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:28px}
+.about p{margin-top:16px;color:var(--muted);font-size:18px}
+.about blockquote{margin:24px 0 0;padding:18px 22px;border-radius:18px;background:var(--blush);font-weight:800;font-size:18px;color:var(--ink)}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;font-weight:800;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-size:22px;color:var(--coral-strong)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding:0 0 16px;max-width:60em}
+.final{background:var(--coral);color:#262340}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,64px);align-items:center}
+.fgrid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px}
+.final p{margin:14px 0 26px;max-width:36em;font-size:18px}
+.final .btn{background:#262340;color:#fff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.final .btn.ghost2{background:transparent;color:#262340;border:2px solid #262340}
+footer{padding:28px max(5vw,18px);font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center}
+/* vídeo emergente */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(20,18,32,.86);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px}
+.modal[hidden]{display:none}
+.vbox{position:relative;width:min(880px,100%);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.vwrap{position:relative}
+.vbox video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vtop{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px;gap:10px;pointer-events:none}
+.vtop>*{pointer-events:auto}
+.vlabel{background:rgba(38,35,64,.8);color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px}
+.close{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#262340;font:900 15px Mulish,sans-serif;cursor:pointer;display:grid;place-items:center}
+.close:disabled{background:rgba(255,255,255,.35);color:#fff;cursor:default}
+.unmute{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;background:var(--coral);color:#262340;border:0;border-radius:999px;min-height:52px;padding:0 22px;font:900 16px Mulish,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.vfoot{background:var(--deep);color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.vfoot p{font-weight:700}
+.vfoot .btn{min-height:46px}
+@media(max-width:900px){.hero .wrap,.about,.fgrid{grid-template-columns:minmax(0,1fr)}.compases{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.brand small{display:none}header .btn span{display:none}.compases{grid-template-columns:minmax(0,1fr)}
+ table,thead,tbody,tr,th,td{display:block}thead{display:none}tbody tr{padding:14px 18px;border-bottom:1px solid var(--line)}tbody th,tbody td{border:0;padding:4px 0}tbody td{padding-left:0}tbody td::before{content:attr(data-l);display:block;font-size:13px;font-weight:800;color:var(--muted)}tbody td:last-child{background:none;color:var(--coral-strong)}
+ .vbox{border-radius:16px}.vfoot{justify-content:center;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="modal" id="vmodal" role="dialog" aria-modal="true" aria-label="Vídeo de presentación de Andrea" hidden>
+  <div class="vbox">
+    <div class="vwrap">
+    <video id="vid" src="video-andrea.mp4" poster="poster.jpg" playsinline muted preload="auto"></video>
+    <div class="vtop">
+      <span></span>
+      <button class="close" id="vclose" disabled aria-label="Cerrar vídeo">5</button>
+    </div>
+    <button class="unmute" id="unmute"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Toca para escucharme</button>
+    </div>
+    <div class="vfoot"><p>Antes de seguir, 1 minuto conmigo.</p><button class="btn coral" id="vgo">Quiero mi plan de venta</button></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="andrea-avatar.jpg" alt=""><div><b>Andrea Dávila</b><small>Asesora inmobiliaria online</small></div></a>
+    <a class="btn" id="waTop" href="https://wa.me/34691536844" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span>WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">Para propietarios que quieren vender</span>
+      <h1>No le enseñes tu casa a <em>20 desconocidos</em></h1>
+      <p class="lead">Vende con un plan desde el primer día: precio real de cierre, solo visitas de compradores que pueden comprar y respaldo legal hasta la notaría.</p>
+      <ul class="points">
+        <li>Compradores filtrados antes de cada visita</li>
+        <li>Valor real de mercado, con ventas reales de tu zona</li>
+        <li>Herencias, separaciones y traslados, con abogados que coordinan todo</li>
+      </ul>
+      <button class="cover" id="reopen" aria-label="Ver el vídeo de 1 minuto"><img src="andrea-telefono.jpg" alt="Andrea Dávila al teléfono con un comprador"><span class="cap"><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#262340"><path d="M7 4.5v15l13-7.5z"/></svg></span>Ver el vídeo de 1 minuto</span></button>
+    </div>
+
+    <div class="card" id="plan" aria-live="polite">
+      <div class="fhead" id="fhead">
+        <button class="back" id="back" aria-label="Pregunta anterior" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+        <div class="bar"><i id="barfill"></i></div>
+        <span class="count" id="count"></span>
+      </div>
+      <div id="stage"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Vender rápido no significa vender barato</h2><p>Estos son los tres errores que más dinero cuestan a un propietario.</p></div>
+    <div class="grid3">
+      <div class="pain"><div class="n">1</div><h3>Tu casa se quema en los portales</h3><p>Pasan las semanas sin ofertas y el anuncio empieza a leerse como «aquí se puede negociar», aunque el precio sea correcto.</p></div>
+      <div class="pain"><div class="n">2</div><h3>Abres la puerta a cualquiera</h3><p>Curiosos, vecinos y compradores sin financiación. Pierdes tardes enteras y tu intimidad.</p></div>
+      <div class="pain"><div class="n">3</div><h3>Acabas bajando el precio por cansancio</h3><p>Sin un plan, la prisa decide por ti. Y cada rebaja sale directamente de tu bolsillo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <div class="sec-head"><h2>Método AMALGAMA: tu venta, en cuatro compases</h2><p>Una venta estratégica, sin improvisar. Tú delegas y lo ves todo en tiempo real.</p></div>
+    <div class="compases">
+      <div class="compas"><small>Primer compás</small><h3>Auditoría y estrategia</h3><p>Dos reuniones: revisamos la documentación y te presento el valor real de cierre y el plan.</p></div>
+      <div class="compas"><small>Desarrollo</small><h3>Orquestación y filtro</h3><p>Tu casa llega a la red colaborativa. Solo visitan compradores con financiación comprobada.</p></div>
+      <div class="compas"><small>El ritmo</small><h3>Transparencia real</h3><p>Con SMARTLINK ves el feedback de cada visita sin tener que llamar a nadie.</p></div>
+      <div class="compas"><small>Acorde de cierre</small><h3>Blindaje notarial</h3><p>Negociación, arras con abogados, tasación, apoyo financiero y firma en notaría.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Vender a ciegas o vender con estrategia</h2></div>
+    <table>
+      <thead><tr><th></th><th>Venta improvisada</th><th>Con Andrea</th></tr></thead>
+      <tbody>
+        <tr><th>Precio</th><td data-l="Venta improvisada">A ojo o por lo que pide el vecino</td><td data-l="Con Andrea">Valor real de cierre con ventas de tu zona</td></tr>
+        <tr><th>Visitas</th><td data-l="Venta improvisada">Cualquiera que llame</td><td data-l="Con Andrea">Solo compradores que pueden comprar</td></tr>
+        <tr><th>Tiempo</th><td data-l="Venta improvisada">Meses en el portal esperando</td><td data-l="Con Andrea">Plan y red colaborativa desde el día 1</td></tr>
+        <tr><th>Negociación</th><td data-l="Venta improvisada">Rebajas por cansancio</td><td data-l="Con Andrea">Negociación para proteger tu precio</td></tr>
+        <tr><th>Seguimiento</th><td data-l="Venta improvisada">Llamar para saber cómo va</td><td data-l="Con Andrea">El feedback de cada visita, en tu móvil</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" style="background:var(--blush)">
+  <div class="wrap about">
+    <img src="andrea-sobre-mi.jpg" alt="Andrea Dávila, asesora inmobiliaria online">
+    <div>
+      <h2>Soy Andrea Dávila</h2>
+      <p>Soy asesora inmobiliaria online: ayudo a propietarios de distintas zonas de España a vender sin malvender. Trabajo desde la Honestidad Radical: te digo lo que vale tu casa de verdad, no lo que quieres oír para conseguir el encargo.</p>
+      <p>Si estás cerrando una etapa (una herencia, una separación, un traslado o una casa que se ha quedado grande), me ocupo de todo para que tú puedas centrarte en lo siguiente.</p>
+      <blockquote>«Prefiero perder un encargo que hacerte perder dinero.»</blockquote>
+      <a class="btn" style="margin-top:24px" href="https://calendly.com/andrea-davila-noow/45" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda una videollamada conmigo</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap" style="max-width:860px">
+    <div class="sec-head"><h2>Preguntas frecuentes</h2></div>
+    <details><summary>¿Y si solo quiero saber cuánto vale mi casa?</summary><p>Rellena el plan igualmente y marca «Solo estoy informándome». Te doy una orientación honesta y tú decides si es el momento de vender.</p></details>
+    <details><summary>Mi casa ya está en un portal y no se vende. ¿Me ayudas?</summary><p>Sí. Revisamos por qué no llegan ofertas (precio, fotos, difusión o filtro de visitas) y preparamos un relanzamiento con nueva estrategia.</p></details>
+    <details><summary>Es una herencia o una separación. ¿Puedes llevarlo?</summary><p>Sí. Coordino con los abogados de ambas partes o de todos los herederos, para que todos tengáis la misma información y la venta no se bloquee.</p></details>
+    <details><summary>¿Me puedes decir cuánto pagaré de impuestos?</summary><p>Te doy una estimación aproximada para que no haya sorpresas. Para el cálculo exacto te pongo en contacto con un asesor fiscal de confianza.</p></details>
+    <details><summary>¿En qué zonas trabajas?</summary><p>Trabajo online con propietarios de la Comunidad de Madrid, Valencia, Alicante, A Coruña, Tenerife, Cáceres, Toledo, Ciudad Real, Segovia y Salamanca. Si tu vivienda está en otra zona, escríbeme y lo vemos.</p></details>
+    <details><summary>¿Qué pasa después de rellenar el formulario?</summary><p>Te escribo por WhatsApp, agendamos una videollamada de 45 minutos y, si encajamos, empezamos con la auditoría de tu vivienda. Si lo prefieres, puedes <a href="https://calendly.com/andrea-davila-noow/45" target="_blank" rel="noopener">reservar la videollamada directamente aquí</a>.</p></details>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="wrap fgrid">
+    <div>
+      <h2>Vende tu casa con un plan, no a ciegas</h2>
+      <p>Responde 6 preguntas de un toque y recibe tu plan de venta. Solo para propietarios con intención real de vender.</p>
+      <div class="ctas"><a class="btn" href="#plan">Quiero mi plan de venta</a><a class="btn ghost2" href="https://calendly.com/andrea-davila-noow/45" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar videollamada</a></div>
+    </div>
+    <img src="andrea-libreta.jpg" alt="Andrea Dávila preparando un plan de venta">
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 Andrea Dávila · Asesora inmobiliaria</span>
+  <a href="https://andreadavila.tuinmo.es/privacidad" target="_blank" rel="noopener">Política de privacidad</a>
+  <a href="https://andreadavila.tuinmo.es/cookies" target="_blank" rel="noopener">Cookies</a>
+</footer>
+
+<script>
+{
+const CONFIG = {
+  whatsapp: "34691536844",
+  webhookUrl: "https://hook.eu1.make.com/i8dh6hcu6bng82bx1vc1s822m3q6rvzo",
+  sheetUrl: "https://script.google.com/macros/s/AKfycbzrFYkB_W0a03tEfwUu1xjf4p4J3w_LmPDfw4_XX-9h5Pr9_AhT6p2BsCBdkx7zj2uhDw/exec",
+  bookingUrl: "https://calendly.com/andrea-davila-noow/45",
+  privacyUrl: "https://andreadavila.tuinmo.es/privacidad",
+  closeAfter: 5
+};
+
+const QS = [
+  {id:"motivo", t:"¿Qué te lleva a vender?", s:"Elige la que más se parezca a tu caso", o:["Una herencia","Una separación o divorcio","Me mudo a otra ciudad o país","Los hijos se fueron y la casa se queda grande","Necesito liquidez para otro proyecto","Solo quiero saber cuánto vale"]},
+  {id:"estado", t:"¿Tu vivienda ya está a la venta?", o:["Todavía no","Sí, hace menos de 3 meses","Sí, hace más de 3 meses y no se vende"]},
+  {id:"tipo", t:"¿Qué tipo de vivienda es?", o:["Piso","Ático o dúplex","Chalet o adosado","Otro (local, terreno, garaje…)"]},
+  {id:"codigo_postal", t:"¿Dónde está tu vivienda?", s:"Escribe el código postal de la vivienda", input:true},
+  {id:"miedo", t:"¿Qué es lo que más te preocupa?", o:["Vender por debajo de su valor","Los impuestos y cuánto me quedará","El papeleo y el respaldo legal","Las visitas de curiosos","No tener tiempo para gestionarlo"]},
+  {id:"plazo", t:"¿Cuándo te gustaría vender?", o:["Cuanto antes","En los próximos 3 a 6 meses","Este año, sin prisa","Solo estoy informándome"]}
+];
+const TOTAL = QS.length + 1;
+const st = {pos:0, a:{}};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stage = $("stage");
+
+function head(){
+  $("fhead").hidden = false;
+  $("back").hidden = st.pos === 0;
+  $("barfill").style.width = Math.round(st.pos / TOTAL * 100) + "%";
+  $("count").textContent = st.pos < QS.length ? "Pregunta " + (st.pos + 1) + " de " + QS.length : "Último paso";
+}
+function render(){
+  head();
+  if (st.pos < QS.length){
+    const q = QS[st.pos];
+    if (q.input){
+      stage.innerHTML = '<form class="step" id="zform" novalidate><div class="q">' + esc(q.t) + '</div><div class="qsub">' + esc(q.s) + '</div>' +
+        '<label class="f">Código postal<input id="fz" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="28001" value="' + esc(st.a[q.id] || "") + '"></label>' +
+        '<div class="err" id="zerr"></div><button class="btn" type="submit">Continuar</button></form>';
+      const zf = $("zform");
+      zf.addEventListener("input", () => { $("zerr").textContent = ""; });
+      zf.addEventListener("submit", e => { e.preventDefault(); const v = $("fz").value.replace(/\s/g, ""); if (!/^(0[1-9]|[1-4]\d|5[0-2])\d{3}$/.test(v)){ $("zerr").textContent = "Escribe un código postal de 5 cifras (por ejemplo, 28001)."; $("fz").focus(); return; } st.a[q.id] = v; st.pos++; render(); });
+      return;
+    }
+    stage.innerHTML = '<div class="step"><div class="q">' + esc(q.t) + '</div>' + (q.s ? '<div class="qsub">' + esc(q.s) + '</div>' : '<div class="qsub">Un toque y seguimos</div>') +
+      '<div class="opts">' + q.o.map((o, i) => '<button class="opt' + (st.a[q.id] === o ? ' sel' : '') + '" data-i="' + i + '"><span class="k">' + String.fromCharCode(65 + i) + '</span>' + esc(o) + '</button>').join('') + '</div></div>';
+    stage.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+      st.a[q.id] = q.o[+b.dataset.i];
+      b.classList.add("sel");
+      setTimeout(() => { st.pos++; render(); }, 220);
+    }));
+  } else {
+    stage.innerHTML = '<form class="step" id="cform" novalidate><div class="q">¿A dónde te envío tu plan de venta?</div><div class="qsub">Te escribo por WhatsApp. Nada de spam ni llamadas a deshora.</div>' +
+      '<label class="f">Tu nombre<input id="fn" name="nombre" autocomplete="given-name" value="' + esc(st.a.nombre || "") + '"></label>' +
+      '<label class="f">Tu WhatsApp<input id="ft" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000" value="' + esc(st.a.telefono || "") + '"></label>' +
+      '<label class="f">Tu correo electrónico<input id="fe" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nombre@correo.com" value="' + esc(st.a.email || "") + '"></label>' +
+      '<label class="consent"><input type="checkbox" id="fc"><span>Acepto la <a href="' + CONFIG.privacyUrl + '" target="_blank" rel="noopener">política de privacidad</a> y que Andrea me contacte por WhatsApp o correo.</span></label>' +
+      '<div class="err" id="ferr"></div><button class="btn" type="submit">Quiero mi plan de venta</button><p class="note">Tus datos solo los veo yo.</p></form>';
+    const f = $("cform");
+    f.addEventListener("input", () => { $("ferr").textContent = ""; });
+    f.addEventListener("submit", e => { e.preventDefault(); send(); });
+    setTimeout(() => $("fn").focus({preventScroll:true}), 50);
+  }
+}
+function send(){
+  const nombre = $("fn").value.trim(), tel = $("ft").value.replace(/[^\d+]/g, ""), email = $("fe").value.trim();
+  st.a.nombre = nombre; st.a.telefono = tel; st.a.email = email;
+  if (!nombre) return fail("Escribe tu nombre.", "fn");
+  if (tel.replace(/\D/g, "").length < 9) return fail("Revisa tu número de WhatsApp.", "ft");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail("Revisa tu correo electrónico.", "fe");
+  if (!$("fc").checked) return fail("Acepta la política de privacidad para continuar.", "fc");
+  const params = new URLSearchParams(location.search);
+  const data = Object.assign({origen:"landing", fecha:new Date().toISOString(), pagina:location.href}, st.a);
+  ["utm_source","utm_medium","utm_campaign","utm_content","fbclid"].forEach(k => { if (params.get(k)) data[k] = params.get(k); });
+  [CONFIG.webhookUrl, CONFIG.sheetUrl].forEach(url => { try { fetch(url, {method:"POST", mode:"no-cors", keepalive:true, body:new URLSearchParams(data)}).catch(() => {}); } catch(e) {} });
+  try { if (window.fbq) fbq("track", "Lead"); } catch(e) {}
+  done(nombre);
+}
+function fail(msg, id){ $("ferr").textContent = msg; $(id).focus(); }
+function done(nombre){
+  $("fhead").hidden = true;
+  const wa = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Hola Andrea, soy " + nombre + ". Acabo de pedir mi plan de venta en tu web.");
+  stage.innerHTML = '<div class="step done"><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#262340" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+    '<div class="q">¡Gracias, ' + esc(nombre) + '!</div><p class="qsub">Ya tengo tus respuestas. Te escribo por WhatsApp para preparar tu plan de venta. Si quieres ir más rápido, reserva ya tu videollamada.</p>' +
+    '<div class="row"><a class="btn coral" href="' + CONFIG.bookingUrl + '" target="_blank" rel="noopener">Reservar videollamada de 45 min</a><a class="btn ghost" href="' + wa + '" target="_blank" rel="noopener">Escribirme por WhatsApp</a></div></div>';
+}
+$("back").addEventListener("click", () => { if (st.pos > 0){ st.pos--; render(); } });
+render();
+
+/* vídeo emergente: se abre al entrar y solo se puede cerrar tras unos segundos */
+const modal = $("vmodal"), vid = $("vid"), closeBtn = $("vclose"), unmute = $("unmute");
+let timer = null;
+function openVideo(withSound){
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+  vid.currentTime = 0;
+  vid.muted = !withSound;
+  unmute.hidden = withSound;
+  const p = vid.play();
+  if (p && p.catch) p.catch(() => { vid.muted = true; unmute.hidden = false; vid.play().catch(() => {}); });
+  let left = CONFIG.closeAfter;
+  closeBtn.disabled = true; closeBtn.textContent = left; closeBtn.setAttribute("aria-label", "Podrás cerrar en " + left + " segundos");
+  clearInterval(timer);
+  timer = setInterval(() => {
+    left--;
+    if (left <= 0){
+      clearInterval(timer);
+      closeBtn.disabled = false; closeBtn.setAttribute("aria-label", "Cerrar vídeo");
+      closeBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+    } else closeBtn.textContent = left;
+  }, 1000);
+}
+function closeVideo(){
+  if (closeBtn.disabled) return;
+  vid.pause(); modal.hidden = true; document.body.style.overflow = "";
+}
+unmute.addEventListener("click", () => { vid.muted = false; vid.currentTime = 0; vid.play().catch(() => {}); unmute.hidden = true; });
+vid.addEventListener("click", () => { if (vid.muted){ unmute.click(); } else if (vid.paused) vid.play(); else vid.pause(); });
+closeBtn.addEventListener("click", closeVideo);
+vid.addEventListener("ended", () => { clearInterval(timer); closeBtn.disabled = false; closeVideo(); });
+$("vgo").addEventListener("click", () => { closeBtn.disabled = false; closeVideo(); $("plan").scrollIntoView({behavior:"smooth", block:"start"}); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeVideo(); });
+$("reopen").addEventListener("click", () => openVideo(true));
+openVideo(false);
+}
+</script>
+</body>
+</html>
