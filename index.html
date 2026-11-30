@@ -352,6 +352,12 @@ function send(){
   const params = new URLSearchParams(location.search);
   const data = Object.assign({origen:"landing", fecha:new Date().toISOString(), pagina:location.href}, st.a);
   ["utm_source","utm_medium","utm_campaign","utm_content","fbclid"].forEach(k => { if (params.get(k)) data[k] = params.get(k); });
+  data.formulario = "landing";
+  data.ubicacion = "CP " + (st.a.codigo_postal || "");
+  data.preocupaciones = st.a.miedo || "";
+  data.resumen = ["Formulario: landing plan de venta", "Nombre: " + nombre, "WhatsApp: " + tel, "Email: " + email,
+    "Motivo: " + (st.a.motivo || ""), "¿Ya a la venta?: " + (st.a.estado || ""), "Tipo: " + (st.a.tipo || ""),
+    "Código postal: " + (st.a.codigo_postal || ""), "Le preocupa: " + (st.a.miedo || ""), "Plazo: " + (st.a.plazo || "")].join("\n");
   [CONFIG.webhookUrl, CONFIG.sheetUrl].forEach(url => { try { fetch(url, {method:"POST", mode:"no-cors", keepalive:true, body:new URLSearchParams(data)}).catch(() => {}); } catch(e) {} });
   try { if (window.fbq) fbq("track", "Lead"); } catch(e) {}
   done(nombre);
