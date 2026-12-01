@@ -286,7 +286,7 @@ const CONFIG = {
   sheetUrl: "https://script.google.com/macros/s/AKfycbzrFYkB_W0a03tEfwUu1xjf4p4J3w_LmPDfw4_XX-9h5Pr9_AhT6p2BsCBdkx7zj2uhDw/exec",
   bookingUrl: "https://calendly.com/andrea-davila-noow/45",
   privacyUrl: "https://andreadavila.tuinmo.es/privacidad",
-  closeAfter: 5
+  closeAfter: 0
 };
 
 const QS = [
@@ -385,15 +385,17 @@ function openVideo(withSound){
   const p = vid.play();
   if (p && p.catch) p.catch(() => { vid.muted = true; unmute.hidden = false; vid.play().catch(() => {}); });
   let left = CONFIG.closeAfter;
-  closeBtn.disabled = true; closeBtn.textContent = left; closeBtn.setAttribute("aria-label", "Podrás cerrar en " + left + " segundos");
   clearInterval(timer);
+  const enableClose = () => {
+    clearInterval(timer);
+    closeBtn.disabled = false; closeBtn.setAttribute("aria-label", "Cerrar vídeo");
+    closeBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  };
+  if (left <= 0) { enableClose(); return; }
+  closeBtn.disabled = true; closeBtn.textContent = left; closeBtn.setAttribute("aria-label", "Podrás cerrar en " + left + " segundos");
   timer = setInterval(() => {
     left--;
-    if (left <= 0){
-      clearInterval(timer);
-      closeBtn.disabled = false; closeBtn.setAttribute("aria-label", "Cerrar vídeo");
-      closeBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-    } else closeBtn.textContent = left;
+    if (left <= 0) enableClose(); else closeBtn.textContent = left;
   }, 1000);
 }
 function closeVideo(){
@@ -403,6 +405,7 @@ function closeVideo(){
 unmute.addEventListener("click", () => { vid.muted = false; vid.currentTime = 0; vid.play().catch(() => {}); unmute.hidden = true; });
 vid.addEventListener("click", () => { if (vid.muted){ unmute.click(); } else if (vid.paused) vid.play(); else vid.pause(); });
 closeBtn.addEventListener("click", closeVideo);
+modal.addEventListener("click", e => { if (e.target === modal) closeVideo(); });
 vid.addEventListener("ended", () => { clearInterval(timer); closeBtn.disabled = false; closeVideo(); });
 $("vgo").addEventListener("click", () => { closeBtn.disabled = false; closeVideo(); $("plan").scrollIntoView({behavior:"smooth", block:"start"}); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeVideo(); });
